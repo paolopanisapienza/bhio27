@@ -271,3 +271,44 @@ ul { padding-left: 1.2rem; }
   width: 75%;
   height: auto;
 }
+
+/* Participants list */
+.participants-count {
+  margin-bottom: 1rem;
+  color: var(--muted, inherit);
+}
+
+.participants-filter {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 14px;
+  margin-bottom: 1.5rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.participants-table th,
+.participants-table td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.participants-table td:nth-child(1),
+.participants-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .participants-table th,
+  .participants-table td { padding: 8px 6px; font-size: 0.92rem; }
+  .participants-table td:nth-child(1),
+  .participants-table td:nth-child(2) { white-space: normal; }
+}
