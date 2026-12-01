@@ -25,3 +25,19 @@ Edit the HTML files directly in GitHub or with any text editor.
 - `explore-rome.html`: Rome recommendations
 - `assets/style.css`: visual design
 - `assets/script.js`: mobile menu
+
+## Updating the participants list
+
+The table on `participants.html` is generated from the registration form export plus the invited speakers on `speakers.html`.
+
+1. In the Google Sheet of form responses: *File → Download → Comma-separated values (.csv)*.
+2. From the repository root run:
+   ```
+   python3 tools/update_participants.py ~/Downloads/<export>.csv
+   ```
+3. Commit `participants.html`. **Never commit the export itself**: it contains e-mails and dietary/accessibility data (`.gitignore` blocks `*Responses*.csv`).
+
+The script keeps only first name, last name and institution; removes duplicate registrations (the latest one wins); fixes ALL-CAPS/lowercase names; adds every invited speaker (skipping `TBD` rows, and using the speakers-page institution for speakers who also registered); and sorts by last name.
+
+- Fix a misspelled institution: add a `raw,fixed` line to `data/institution_fixes.csv` (quote fields containing commas).
+- Remove someone (e.g. a cancellation): add `last,first` to `data/exclude.csv`.

@@ -1,0 +1,3 @@
+# Raw Google Form exports contain personal data (e-mails, dietary needs): never commit them
+*Responses*.csv
+data/raw/
